@@ -2,110 +2,59 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { data } from "@/lib/data";
-import { ExternalLink, X, ChevronRight } from "lucide-react";
 
 function Modal({ p, onClose }: { p: typeof data.projects[0]; onClose: () => void }) {
   return (
     <motion.div
       style={{ position: "fixed", inset: 0, zIndex: 9000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       onClick={onClose}
     >
-      <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.75)", backdropFilter: "blur(12px)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "rgba(20,20,20,.65)", backdropFilter: "blur(4px)" }} />
       <motion.div
-        className="glass"
         style={{
-          position: "relative", borderRadius: 24, maxWidth: 680, width: "100%",
+          position: "relative", borderRadius: 0, maxWidth: 620, width: "100%",
           maxHeight: "88vh", overflowY: "auto",
-          border: `1px solid ${p.color}25`,
-          boxShadow: `0 0 80px ${p.color}15, var(--shadow-card)`,
+          background: "var(--paper)", color: "var(--ink)",
+          boxShadow: "0 24px 80px rgba(0,0,0,.24)",
         }}
-        initial={{ scale: 0.92, y: 24 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.92, y: 24 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ scale: 0.94, y: 24 }} animate={{ scale: 1, y: 0 }}
+        exit={{ scale: 0.94, y: 24 }} transition={{ duration: 0.3, ease: [0.22,1,0.36,1] }}
         onClick={e => e.stopPropagation()}
       >
-        {/* Header */}
-        <div style={{ padding: "28px 28px 20px", borderBottom: "1px solid var(--border)" }}>
-          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16 }}>
-            <div>
-              <h3 style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--text)", marginBottom: 6 }}>{p.title}</h3>
-              <p style={{ fontSize: "0.88rem", color: "var(--text3)", lineHeight: 1.6 }}>{p.description}</p>
-            </div>
-            <button onClick={onClose} className="glass" style={{
-              width: 34, height: 34, borderRadius: 10, border: "none",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              color: "var(--text3)", cursor: "pointer", flexShrink: 0,
-            }}>
-              <X size={15} />
-            </button>
-          </div>
-        </div>
+        <div style={{ position: "relative", padding: 42 }}>
+          <button onClick={onClose} style={{
+            position: "absolute", top: 18, right: 18,
+            width: 34, height: 34, border: "1px solid var(--line)",
+            borderRadius: "50%", background: "transparent", cursor: "pointer",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            fontSize: 18, color: "var(--muted)",
+          }}>×</button>
 
-        <div style={{ padding: 28, display: "flex", flexDirection: "column", gap: 24 }}>
-          {/* Metrics */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
-            {p.metrics.map((m, i) => (
-              <div key={i} className="glass" style={{
-                borderRadius: 14, padding: "14px 12px", textAlign: "center",
-                border: `1px solid ${p.color}20`,
-              }}>
-                <div style={{ fontSize: "0.82rem", fontWeight: 700, color: p.color }}>{m}</div>
-              </div>
-            ))}
-          </div>
+          <p className="eyebrow">{p.tech.slice(0,3).join(" · ")}</p>
+          <h2 style={{ font: `600 42px/.98 var(--display)`, letterSpacing: "-.07em", marginBottom: 12, maxWidth: 460 }}>{p.title}</h2>
+          <p style={{ color: "var(--muted)", fontSize: 13, lineHeight: 1.7, marginBottom: 24 }}>{p.description}</p>
 
-          {/* Problem / Solution */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, padding: "24px 0 12px", borderTop: "1px solid var(--line)" }}>
             {[{ label: "Problem", text: p.problem }, { label: "Solution", text: p.solution }].map(({ label, text }) => (
-              <div key={label} className="glass" style={{ borderRadius: 14, padding: 16 }}>
-                <p style={{ fontSize: "0.68rem", color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>{label}</p>
-                <p style={{ fontSize: "0.85rem", color: "var(--text2)", lineHeight: 1.6 }}>{text}</p>
+              <div key={label}>
+                <p style={{ color: "var(--red)", font: `10px var(--mono)`, letterSpacing: ".1em", marginBottom: 8 }}>{label.toUpperCase()}</p>
+                <p style={{ color: "#5d5952", fontSize: 12, lineHeight: 1.7 }}>{text}</p>
               </div>
             ))}
           </div>
 
-          {/* Features */}
-          <div>
-            <p style={{ fontSize: "0.68rem", color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>Features</p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-              {p.features.map((f, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.85rem", color: "var(--text2)" }}>
-                  <ChevronRight size={13} style={{ color: p.color, flexShrink: 0 }} />{f}
-                </div>
-              ))}
-            </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 20 }}>
+            {p.metrics.map((m, i) => (
+              <span key={i} style={{ padding: "9px 14px", border: "1px solid var(--line)", borderRadius: 999, font: `700 10px var(--mono)`, letterSpacing: ".08em" }}>{m}</span>
+            ))}
           </div>
 
-          {/* Tech */}
-          <div>
-            <p style={{ fontSize: "0.68rem", color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>Tech Stack</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {p.tech.map(t => (
-                <span key={t} style={{
-                  fontSize: "0.75rem", padding: "4px 12px", borderRadius: 20,
-                  background: `${p.color}12`, border: `1px solid ${p.color}25`,
-                  color: p.color, fontWeight: 500,
-                }}>{t}</span>
-              ))}
-            </div>
+          <div style={{ marginTop: 20, display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {p.tech.map(t => (
+              <span key={t} style={{ padding: "6px 12px", border: "1px solid var(--line)", borderRadius: 999, fontSize: 10, color: "var(--muted)" }}>{t}</span>
+            ))}
           </div>
-
-          {p.demo && (
-            <div style={{ display: "flex", gap: 10 }}>
-              <a href={p.demo} target="_blank" rel="noopener noreferrer" style={{
-                display: "inline-flex", alignItems: "center", gap: 7,
-                padding: "9px 16px", borderRadius: 12,
-                background: p.color, color: "#fff",
-                fontSize: "0.82rem", textDecoration: "none", fontWeight: 600,
-              }}>
-                <ExternalLink size={14} /> Live Demo
-              </a>
-            </div>
-          )}
         </div>
       </motion.div>
     </motion.div>
@@ -116,99 +65,80 @@ export default function Projects() {
   const [sel, setSel] = useState<typeof data.projects[0] | null>(null);
 
   return (
-    <section id="projects" className="section-gap">
+    <section id="projects" className="section-pad" style={{ background: "var(--paper-deep)" }}>
       <div className="container-main">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          style={{ marginBottom: 64 }}
-        >
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: 6,
-            padding: "4px 12px", borderRadius: 40,
-            background: "rgba(6,182,212,0.08)", border: "1px solid rgba(6,182,212,0.2)",
-            color: "#67e8f9", fontSize: "0.72rem", fontWeight: 600,
-            letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 16,
-          }}>
-            Projects
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">A few things I've built</p>
+            <h2 style={{ font: `600 clamp(44px,6vw,68px)/.98 var(--display)`, letterSpacing: "-.075em", margin: 0 }}>
+              Featured <span style={{ color: "var(--red)" }}>work</span>
+              <sup style={{ display: "inline-block", marginLeft: 10, color: "var(--red)", font: `500 12px var(--mono)`, letterSpacing: 0, verticalAlign: "top" }}>
+                {String(data.projects.length).padStart(2, "0")}
+              </sup>
+            </h2>
           </div>
-          <h2 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.03em", marginBottom: 12 }}>
-            Featured <span className="gradient-text">Projects</span>
-          </h2>
-          <p style={{ fontSize: "1rem", color: "var(--text3)" }}>Production-grade AI systems built from research to deployment.</p>
-        </motion.div>
+          <p className="section-intro">
+            Production-grade AI systems built from research to deployment. Click a project to see the thinking behind it.
+          </p>
+        </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 28 }}>
           {data.projects.map((p, i) => (
-            <motion.div
+            <motion.button
               key={p.id}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.09, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -8, scale: 1.015 }}
-              className="glass gradient-border"
-              style={{ borderRadius: 22, overflow: "hidden", cursor: "pointer" }}
+              type="button"
               onClick={() => setSel(p)}
+              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ delay: i * 0.09, duration: 0.5 }}
+              style={{
+                background: "none", border: "none", cursor: "pointer", textAlign: "left",
+                display: "flex", flexDirection: "column",
+              }}
             >
-              {/* Thumbnail */}
+              {/* Art */}
               <div style={{
-                height: 180, position: "relative", overflow: "hidden",
+                width: "100%", aspectRatio: "1.23", position: "relative", overflow: "hidden",
                 background: `linear-gradient(135deg, ${p.color}18, ${p.color}06)`,
+                border: "1px solid var(--line)",
               }}>
                 <div style={{
                   position: "absolute", inset: 0,
                   display: "flex", alignItems: "center", justifyContent: "center",
                 }}>
-                  <span style={{ fontSize: "5rem", fontWeight: 900, color: p.color, opacity: 0.08 }}>
-                    {p.title.charAt(0)}
+                  <span style={{ font: `700 clamp(48px,7vw,80px)/.88 var(--display)`, letterSpacing: "-.08em", color: p.color, opacity: .15 }}>
+                    {p.title.split(" ").slice(0,2).join("\n")}
                   </span>
                 </div>
-                {/* Hover overlay */}
+                <div style={{
+                  position: "absolute", top: "7%", left: "7%",
+                  font: `9px var(--mono)`, letterSpacing: ".12em", color: "var(--muted)",
+                }}>{p.tech.slice(0,2).join(" · ")}</div>
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  whileHover={{ opacity: 1 }}
+                  initial={{ opacity: 0 }} whileHover={{ opacity: 1 }}
                   style={{
-                    position: "absolute", inset: 0,
-                    background: `${p.color}12`,
+                    position: "absolute", inset: 0, background: "rgba(236,77,54,.06)",
                     display: "flex", alignItems: "center", justifyContent: "center",
                   }}
                 >
-                  <span className="glass" style={{
-                    padding: "8px 18px", borderRadius: 20,
-                    fontSize: "0.8rem", fontWeight: 600, color: "var(--text)",
-                  }}>
-                    View Case Study →
-                  </span>
+                  <span style={{
+                    padding: "8px 18px", background: "var(--ink)", color: "white",
+                    fontSize: "0.8rem", fontWeight: 700, borderRadius: 999,
+                  }}>Open ↗</span>
                 </motion.div>
-                {/* Bottom gradient */}
-                <div style={{
-                  position: "absolute", bottom: 0, left: 0, right: 0, height: 60,
-                  background: `linear-gradient(to top, ${p.color}20, transparent)`,
-                }} />
               </div>
 
-              <div style={{ padding: "20px 22px 22px" }}>
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text)", marginBottom: 8 }}>{p.title}</h3>
-                <p style={{ fontSize: "0.83rem", color: "var(--text3)", lineHeight: 1.65, marginBottom: 14 }}>{p.description}</p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 }}>
-                  {p.tech.slice(0, 4).map(t => (
-                    <span key={t} style={{
-                      fontSize: "0.7rem", padding: "2px 9px", borderRadius: 8,
-                      background: "rgba(255,255,255,0.04)", border: "1px solid var(--border)",
-                      color: "var(--text3)", fontWeight: 500,
-                    }}>{t}</span>
-                  ))}
+              {/* Meta */}
+              <div style={{
+                display: "flex", justifyContent: "space-between", alignItems: "flex-start",
+                padding: "14px 0 0", gap: 12,
+              }}>
+                <div>
+                  <strong style={{ fontSize: "0.95rem", color: "var(--ink)", display: "block", marginBottom: 3 }}>{p.title}</strong>
+                  <small style={{ color: "var(--muted)", fontSize: "0.78rem" }}>{p.tech.slice(0,3).join(" · ")}</small>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
-                  <span style={{ fontSize: "0.75rem", color: "var(--text3)", display: "flex", alignItems: "center", gap: 4 }}>
-                    Open <ChevronRight size={12} />
-                  </span>
-                </div>
+                <span style={{ color: "var(--red)", fontSize: 18, flexShrink: 0 }}>↗</span>
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
       </div>

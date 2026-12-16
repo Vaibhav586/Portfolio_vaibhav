@@ -1,126 +1,78 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
 import { data } from "@/lib/data";
 
-const CAT_COLORS: Record<string, string> = {
-  Programming: "#3b82f6",
-  AI:          "#8b5cf6",
-  Backend:     "#06b6d4",
-  Frontend:    "#f97316",
-  Database:    "#10b981",
-  Cloud:       "#f59e0b",
-  DevOps:      "#ef4444",
-  Tools:       "#6b7280",
-};
-
 export default function Skills() {
-  const [active, setActive] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
+  const entries = Object.entries(data.skills);
 
   return (
-    <section id="skills" className="section-gap">
+    <section id="skills" className="section-pad" style={{ background: "var(--paper-deep)" }}>
       <div className="container-main">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          style={{ marginBottom: 64 }}
-        >
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: 6,
-            padding: "4px 12px", borderRadius: 40,
-            background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)",
-            color: "#fbbf24", fontSize: "0.72rem", fontWeight: 600,
-            letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 16,
-          }}>
-            Skills
-          </div>
-          <h2 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.03em", marginBottom: 12 }}>
-            Skills & <span className="gradient-text">Expertise</span>
-          </h2>
-          <p style={{ fontSize: "1rem", color: "var(--text3)" }}>Technologies I use to build intelligent systems.</p>
-        </motion.div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
 
-        {/* Category filter */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 48 }}>
-          <button
-            onClick={() => setActive(null)}
-            style={{
-              padding: "7px 16px", borderRadius: 20, fontSize: "0.8rem", fontWeight: 600,
-              background: active === null ? "rgba(59,130,246,0.15)" : "rgba(255,255,255,0.04)",
-              border: `1px solid ${active === null ? "rgba(59,130,246,0.35)" : "var(--border)"}`,
-              color: active === null ? "#60a5fa" : "var(--text3)",
-              cursor: "pointer", transition: "all 0.2s",
-            }}
+          {/* Left — heading */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} transition={{ duration: 0.6, ease: [0.22,1,0.36,1] }}
           >
-            All
-          </button>
-          {Object.keys(data.skills).map(cat => (
-            <button
-              key={cat}
-              onClick={() => setActive(active === cat ? null : cat)}
-              style={{
-                padding: "7px 16px", borderRadius: 20, fontSize: "0.8rem", fontWeight: 600,
-                background: active === cat ? `${CAT_COLORS[cat]}15` : "rgba(255,255,255,0.04)",
-                border: `1px solid ${active === cat ? CAT_COLORS[cat] + "35" : "var(--border)"}`,
-                color: active === cat ? CAT_COLORS[cat] : "var(--text3)",
-                cursor: "pointer", transition: "all 0.2s",
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+            <p className="eyebrow"><span className="eyebrow-dot" />Skills</p>
+            <h2 style={{ font: `600 clamp(44px,6vw,68px)/1 var(--display)`, letterSpacing: "-.075em", color: "var(--ink)", margin: "0 0 20px" }}>
+              Skills &<br /><span style={{ color: "var(--red)" }}>Expertise</span>
+            </h2>
+            <p style={{ color: "var(--muted)", fontSize: 13, lineHeight: 1.9, maxWidth: 320 }}>
+              Technologies I use to build intelligent systems — from model training to production deployment.
+            </p>
 
-        {/* Skills grid */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-          {Object.entries(data.skills)
-            .filter(([cat]) => !active || cat === active)
-            .map(([cat, skills]) => (
+            {/* Summary counts */}
+            <div style={{ display: "flex", gap: 32, marginTop: 40 }}>
+              {[
+                { n: "8+", label: "Categories" },
+                { n: "40+", label: "Technologies" },
+                { n: "3+", label: "Years" },
+              ].map(({ n, label }) => (
+                <div key={label}>
+                  <div style={{ font: `600 clamp(28px,4vw,40px)/.9 var(--display)`, letterSpacing: "-.06em", color: "var(--ink)" }}>{n}</div>
+                  <div style={{ font: `9px var(--mono)`, letterSpacing: ".1em", color: "var(--muted)", marginTop: 4 }}>{label.toUpperCase()}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right — table */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1, ease: [0.22,1,0.36,1] }}
+          >
+            {entries.map(([cat, skills], i) => (
               <motion.div
                 key={cat}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.4 }}
+                style={{
+                  display: "grid", gridTemplateColumns: "120px 1fr",
+                  gap: 20, alignItems: "baseline",
+                  padding: "16px 0",
+                  borderTop: "1px solid var(--line)",
+                  ...(i === entries.length - 1 ? { borderBottom: "1px solid var(--line)" } : {}),
+                }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-                  <div style={{ width: 8, height: 8, borderRadius: "50%", background: CAT_COLORS[cat] }} />
-                  <span style={{ fontSize: "0.72rem", color: "var(--text3)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600 }}>
-                    {cat}
-                  </span>
-                </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                  {skills.map((skill, i) => (
-                    <motion.button
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.04, duration: 0.4 }}
-                      whileHover={{ scale: 1.07, y: -3 }}
-                      whileTap={{ scale: 0.95 }}
-                      onMouseEnter={() => setHovered(skill)}
-                      onMouseLeave={() => setHovered(null)}
-                      style={{
-                        padding: "8px 16px", borderRadius: 12, fontSize: "0.83rem", fontWeight: 500,
-                        background: hovered === skill ? `${CAT_COLORS[cat]}15` : "rgba(255,255,255,0.04)",
-                        border: `1px solid ${hovered === skill ? CAT_COLORS[cat] + "40" : "var(--border)"}`,
-                        color: hovered === skill ? CAT_COLORS[cat] : "var(--text2)",
-                        cursor: "pointer", transition: "all 0.2s",
-                        boxShadow: hovered === skill ? `0 0 16px ${CAT_COLORS[cat]}20` : "none",
-                      }}
-                    >
-                      {skill}
-                    </motion.button>
-                  ))}
-                </div>
+                <span style={{ font: `500 10px var(--mono)`, letterSpacing: ".1em", color: "var(--muted)", textTransform: "uppercase", paddingTop: 2 }}>
+                  {cat}
+                </span>
+                <span style={{ fontSize: 13, color: "var(--ink)", lineHeight: 1.8 }}>
+                  {skills.join(" · ")}
+                </span>
               </motion.div>
             ))}
+          </motion.div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 700px) {
+          #skills .container-main > div { grid-template-columns: 1fr !important; gap: 40px !important; }
+        }
+      `}</style>
     </section>
   );
 }
